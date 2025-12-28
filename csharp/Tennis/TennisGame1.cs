@@ -30,28 +30,10 @@ namespace Tennis
 
         public string GetScore()
         {
-            string score = "";
-            var tempScore = 0;
-            if (_mScore1 == _mScore2)
-            {
-                switch (_mScore1)
-                {
-                    case 0:
-                        score = "Love-All";
-                        break;
-                    case 1:
-                        score = "Fifteen-All";
-                        break;
-                    case 2:
-                        score = "Thirty-All";
-                        break;
-                    default:
-                        score = "Deuce";
-                        break;
-
-                }
-            }
-            else if (_mScore1 >= 4 || _mScore2 >= 4)
+            var score = "";
+            if (IsScoreEqual())
+                return GetEqualScore();
+            if (_mScore1 >= 4 || _mScore2 >= 4)
             {
                 var minusResult = _mScore1 - _mScore2;
                 if (minusResult == 1) score = "Advantage player1";
@@ -63,6 +45,7 @@ namespace Tennis
             {
                 for (var i = 1; i < 3; i++)
                 {
+                    var tempScore = 0;
                     if (i == 1) tempScore = _mScore1;
                     else { score += "-"; tempScore = _mScore2; }
                     switch (tempScore)
@@ -83,6 +66,34 @@ namespace Tennis
                 }
             }
             return score;
+        }
+
+        private string GetEqualScore()
+        {
+            string score;
+            switch (_mScore1)
+            {
+                case 0:
+                    score = "Love-All";
+                    break;
+                case 1:
+                    score = "Fifteen-All";
+                    break;
+                case 2:
+                    score = "Thirty-All";
+                    break;
+                default:
+                    score = "Deuce";
+                    break;
+
+            }
+
+            return score;
+        }
+
+        private bool IsScoreEqual()
+        {
+            return _mScore1 == _mScore2;
         }
     }
 }
