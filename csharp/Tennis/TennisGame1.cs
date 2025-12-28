@@ -83,25 +83,13 @@ namespace Tennis
 
         private string GetEqualScore()
         {
-            string score;
-            switch (_mScore1)
+            return _mScore1 switch
             {
-                case 0:
-                    score = "Love-All";
-                    break;
-                case 1:
-                    score = "Fifteen-All";
-                    break;
-                case 2:
-                    score = "Thirty-All";
-                    break;
-                default:
-                    score = "Deuce";
-                    break;
-
-            }
-
-            return score;
+                0 => "Love-All",
+                1 => "Fifteen-All",
+                2 => "Thirty-All",
+                _ => "Deuce"
+            };
         }
 
         private bool IsScoreEqual()
