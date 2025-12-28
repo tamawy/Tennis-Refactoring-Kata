@@ -59,14 +59,26 @@ namespace Tennis
 
         private string GetEndGameScore()
         {
-            var minusResult = _mScore1 - _mScore2;
-            return minusResult switch
+            var leadingPlayer = GetLeadingPlayer();
+            var diffScore = Math.Abs(_mScore1 - _mScore2);
+            var score = GetDiffScoreAsString(diffScore);
+            return $"{score} {leadingPlayer}";
+        }
+
+        private static string GetDiffScoreAsString(int diffScore)
+        {
+            return diffScore switch
             {
-                1 => "Advantage player1",
-                -1 => "Advantage player2",
-                >= 2 => "Win for player1",
-                _ => "Win for player2"
+                1 => "Advantage",
+                >= 2 => "Win for",
+                _ => throw new ArgumentOutOfRangeException()
             };
+        }
+
+        private string GetLeadingPlayer()
+        {
+            var minusResult = _mScore1 - _mScore2;
+            return minusResult > 0 ? "player1" :  "player2";
         }
 
         private bool IsEndGame()
