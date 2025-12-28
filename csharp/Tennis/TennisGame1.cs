@@ -7,10 +7,25 @@ namespace Tennis
 
         public void WonPoint(string playerName)
         {
-            if (playerName == "player1")
-                _mScore1 += 1;
+            if (IsPlayerOne(playerName))
+                AddPointToPlayerOne();
             else
-                _mScore2 += 1;
+                AddPointToPlayerTwo();
+        }
+
+        private int AddPointToPlayerTwo()
+        {
+            return _mScore2 += 1;
+        }
+
+        private int AddPointToPlayerOne()
+        {
+            return _mScore1 += 1;
+        }
+
+        private static bool IsPlayerOne(string playerName)
+        {
+            return playerName == "player1";
         }
 
         public string GetScore()
