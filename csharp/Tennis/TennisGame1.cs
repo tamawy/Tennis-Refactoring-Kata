@@ -4,8 +4,6 @@ namespace Tennis
     {
         private int _mScore1 = 0;
         private int _mScore2 = 0;
-        private string player1Name = player1Name;
-        private string player2Name = player2Name;
 
         public void WonPoint(string playerName)
         {
