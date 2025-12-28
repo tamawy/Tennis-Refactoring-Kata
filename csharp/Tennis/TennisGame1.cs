@@ -33,14 +33,8 @@ namespace Tennis
             var score = "";
             if (IsScoreEqual())
                 return GetEqualScore();
-            if (_mScore1 >= 4 || _mScore2 >= 4)
-            {
-                var minusResult = _mScore1 - _mScore2;
-                if (minusResult == 1) score = "Advantage player1";
-                else if (minusResult == -1) score = "Advantage player2";
-                else if (minusResult >= 2) score = "Win for player1";
-                else score = "Win for player2";
-            }
+            if (IsEndGame())
+                return GetEndGameScore();
             else
             {
                 for (var i = 1; i < 3; i++)
@@ -66,6 +60,22 @@ namespace Tennis
                 }
             }
             return score;
+        }
+
+        private string GetEndGameScore()
+        {
+            string score;
+            var minusResult = _mScore1 - _mScore2;
+            if (minusResult == 1) score = "Advantage player1";
+            else if (minusResult == -1) score = "Advantage player2";
+            else if (minusResult >= 2) score = "Win for player1";
+            else score = "Win for player2";
+            return score;
+        }
+
+        private bool IsEndGame()
+        {
+            return _mScore1 >= 4 || _mScore2 >= 4;
         }
 
         private string GetEqualScore()
