@@ -67,13 +67,14 @@ namespace Tennis
 
         private string GetEndGameScore()
         {
-            string score;
             var minusResult = _mScore1 - _mScore2;
-            if (minusResult == 1) score = "Advantage player1";
-            else if (minusResult == -1) score = "Advantage player2";
-            else if (minusResult >= 2) score = "Win for player1";
-            else score = "Win for player2";
-            return score;
+            return minusResult switch
+            {
+                1 => "Advantage player1",
+                -1 => "Advantage player2",
+                >= 2 => "Win for player1",
+                _ => "Win for player2"
+            };
         }
 
         private bool IsEndGame()
