@@ -35,30 +35,33 @@ namespace Tennis
                 return GetEqualScore();
             if (IsEndGame())
                 return GetEndGameScore();
-            else
+            return GetNormalScore(score);
+        }
+
+        private string GetNormalScore(string score)
+        {
+            for (var i = 1; i < 3; i++)
             {
-                for (var i = 1; i < 3; i++)
+                var tempScore = 0;
+                if (i == 1) tempScore = _mScore1;
+                else { score += "-"; tempScore = _mScore2; }
+                switch (tempScore)
                 {
-                    var tempScore = 0;
-                    if (i == 1) tempScore = _mScore1;
-                    else { score += "-"; tempScore = _mScore2; }
-                    switch (tempScore)
-                    {
-                        case 0:
-                            score += "Love";
-                            break;
-                        case 1:
-                            score += "Fifteen";
-                            break;
-                        case 2:
-                            score += "Thirty";
-                            break;
-                        case 3:
-                            score += "Forty";
-                            break;
-                    }
+                    case 0:
+                        score += "Love";
+                        break;
+                    case 1:
+                        score += "Fifteen";
+                        break;
+                    case 2:
+                        score += "Thirty";
+                        break;
+                    case 3:
+                        score += "Forty";
+                        break;
                 }
             }
+
             return score;
         }
 
