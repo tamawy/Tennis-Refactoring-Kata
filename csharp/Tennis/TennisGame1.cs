@@ -1,3 +1,5 @@
+using System;
+
 namespace Tennis
 {
     public class TennisGame1(string player1Name, string player2Name) : ITennisGame
@@ -40,29 +42,19 @@ namespace Tennis
 
         private string GetNormalScore(string score)
         {
-            for (var i = 1; i < 3; i++)
-            {
-                var tempScore = 0;
-                if (i == 1) tempScore = _mScore1;
-                else { score += "-"; tempScore = _mScore2; }
-                switch (tempScore)
-                {
-                    case 0:
-                        score += "Love";
-                        break;
-                    case 1:
-                        score += "Fifteen";
-                        break;
-                    case 2:
-                        score += "Thirty";
-                        break;
-                    case 3:
-                        score += "Forty";
-                        break;
-                }
-            }
+            return $"{GetNormalScoreBeforeDeuce(_mScore1)}-{GetNormalScoreBeforeDeuce(_mScore2)}";
+        }
 
-            return score;
+        private static string GetNormalScoreBeforeDeuce(int score)
+        {
+            return score switch
+            {
+                0 => "Love",
+                1 => "Fifteen",
+                2 => "Thirty",
+                3 => "Forty",
+                _ => throw new ArgumentOutOfRangeException(nameof(score), score, null)
+            };
         }
 
         private string GetEndGameScore()
