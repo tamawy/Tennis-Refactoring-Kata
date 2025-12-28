@@ -1,81 +1,105 @@
+using System;
+
 namespace Tennis
 {
-    public class TennisGame1 : ITennisGame
+    public class TennisGame1(string player1Name, string player2Name) : ITennisGame
     {
-        private int m_score1 = 0;
-        private int m_score2 = 0;
-        private string player1Name;
-        private string player2Name;
-
-        public TennisGame1(string player1Name, string player2Name)
-        {
-            this.player1Name = player1Name;
-            this.player2Name = player2Name;
-        }
+        private int _mScore1 = 0;
+        private int _mScore2 = 0;
 
         public void WonPoint(string playerName)
         {
-            if (playerName == "player1")
-                m_score1 += 1;
+            if (IsPlayerOne(playerName))
+                AddPointToPlayerOne();
             else
-                m_score2 += 1;
+                AddPointToPlayerTwo();
+        }
+
+        private int AddPointToPlayerTwo()
+        {
+            return _mScore2 += 1;
+        }
+
+        private int AddPointToPlayerOne()
+        {
+            return _mScore1 += 1;
+        }
+
+        private static bool IsPlayerOne(string playerName)
+        {
+            return playerName == "player1";
         }
 
         public string GetScore()
         {
-            string score = "";
-            var tempScore = 0;
-            if (m_score1 == m_score2)
-            {
-                switch (m_score1)
-                {
-                    case 0:
-                        score = "Love-All";
-                        break;
-                    case 1:
-                        score = "Fifteen-All";
-                        break;
-                    case 2:
-                        score = "Thirty-All";
-                        break;
-                    default:
-                        score = "Deuce";
-                        break;
+            var score = "";
+            if (IsScoreEqual())
+                return GetEqualScore();
+            if (IsEndGame())
+                return GetEndGameScore();
+            return GetNormalScore(score);
+        }
 
-                }
-            }
-            else if (m_score1 >= 4 || m_score2 >= 4)
+        private string GetNormalScore(string score)
+        {
+            return $"{GetNormalScoreBeforeDeuce(_mScore1)}-{GetNormalScoreBeforeDeuce(_mScore2)}";
+        }
+
+        private static string GetNormalScoreBeforeDeuce(int score)
+        {
+            return score switch
             {
-                var minusResult = m_score1 - m_score2;
-                if (minusResult == 1) score = "Advantage player1";
-                else if (minusResult == -1) score = "Advantage player2";
-                else if (minusResult >= 2) score = "Win for player1";
-                else score = "Win for player2";
-            }
-            else
+                0 => "Love",
+                1 => "Fifteen",
+                2 => "Thirty",
+                3 => "Forty",
+                _ => throw new ArgumentOutOfRangeException(nameof(score), score, null)
+            };
+        }
+
+        private string GetEndGameScore()
+        {
+            var leadingPlayer = GetLeadingPlayer();
+            var diffScore = Math.Abs(_mScore1 - _mScore2);
+            var score = GetDiffScoreAsString(diffScore);
+            return $"{score} {leadingPlayer}";
+        }
+
+        private static string GetDiffScoreAsString(int diffScore)
+        {
+            return diffScore switch
             {
-                for (var i = 1; i < 3; i++)
-                {
-                    if (i == 1) tempScore = m_score1;
-                    else { score += "-"; tempScore = m_score2; }
-                    switch (tempScore)
-                    {
-                        case 0:
-                            score += "Love";
-                            break;
-                        case 1:
-                            score += "Fifteen";
-                            break;
-                        case 2:
-                            score += "Thirty";
-                            break;
-                        case 3:
-                            score += "Forty";
-                            break;
-                    }
-                }
-            }
-            return score;
+                1 => "Advantage",
+                >= 2 => "Win for",
+                _ => throw new ArgumentOutOfRangeException()
+            };
+        }
+
+        private string GetLeadingPlayer()
+        {
+            var minusResult = _mScore1 - _mScore2;
+            return minusResult > 0 ? "player1" :  "player2";
+        }
+
+        private bool IsEndGame()
+        {
+            return _mScore1 >= 4 || _mScore2 >= 4;
+        }
+
+        private string GetEqualScore()
+        {
+            return _mScore1 switch
+            {
+                0 => "Love-All",
+                1 => "Fifteen-All",
+                2 => "Thirty-All",
+                _ => "Deuce"
+            };
+        }
+
+        private bool IsScoreEqual()
+        {
+            return _mScore1 == _mScore2;
         }
     }
 }
